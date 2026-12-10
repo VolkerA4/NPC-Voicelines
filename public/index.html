@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPC Voicelines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>NPC Voicelines</h1>
+    <p class="sub">Paste a character bio, get in-character lines, and hear them read aloud.</p>
+
+    <form id="form">
+      <label>Name <input id="name" required maxlength="80" placeholder="Brannoch the Ferryman"></label>
+      <label>Bio
+        <textarea id="bio" required minlength="10" maxlength="4000" rows="6"
+          placeholder="A gruff, one-eyed ferryman who has ferried the dead across the Ashen River for forty years. Superstitious, darkly funny, secretly fond of travelers."></textarea>
+      </label>
+      <label>Tone / style (optional) <input id="tone" maxlength="200" placeholder="dry, world-weary, speaks in short sentences"></label>
+
+      <fieldset>
+        <legend>Situations</legend>
+        <div id="situations"></div>
+      </fieldset>
+
+      <div class="row">
+        <label>Lines per situation
+          <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label>Voice <select id="voice"></select></label>
+        <label>Speed <input id="speed" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+      </div>
+
+      <button id="go" type="submit">Generate voicelines</button>
+      <span id="status" role="status"></span>
+    </form>
+
+    <section id="results" hidden>
+      <div class="bar">
+        <h2>Lines</h2>
+        <button id="copy" type="button">Copy all</button>
+        <button id="json" type="button">Export JSON</button>
+      </div>
+      <div id="lines"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

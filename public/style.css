@@ -1,0 +1,31 @@
+:root { --bg:#14121a; --card:#1e1b27; --fg:#ece8f5; --muted:#9a93ad; --accent:#c9a24b; --line:#332f40; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f6f3ec; --card:#fff; --fg:#231f2e; --muted:#6c6680; --accent:#8a6410; --line:#ddd6c6; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+h1 { margin:0; font-family:Georgia, serif; color:var(--accent); }
+.sub { color:var(--muted); margin-top:4px; }
+form, #results { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:20px; }
+label { display:block; margin-bottom:14px; font-size:14px; color:var(--muted); }
+input, textarea, select { display:block; width:100%; margin-top:4px; padding:8px 10px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; font:inherit; }
+input[type=range] { padding:0; }
+fieldset { border:1px solid var(--line); border-radius:6px; margin:0 0 14px; }
+legend { color:var(--muted); font-size:14px; padding:0 6px; }
+#situations { display:flex; flex-wrap:wrap; gap:6px 16px; }
+#situations label { display:flex; align-items:center; gap:6px; margin:0; color:var(--fg); }
+#situations input { width:auto; margin:0; }
+.row { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
+button { background:var(--accent); color:#14121a; border:0; border-radius:6px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
+button:disabled { opacity:.5; cursor:wait; }
+button.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); }
+#status { margin-left:12px; color:var(--muted); font-size:14px; }
+.bar { display:flex; align-items:center; gap:8px; }
+.bar h2 { flex:1; margin:0; font-size:18px; }
+.bar button, .line button { padding:5px 10px; font-size:13px; background:transparent; color:var(--fg); border:1px solid var(--line); }
+.group { margin-top:16px; }
+.group h3 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.line { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+.line p { flex:1; margin:0; }
+.error { color:#e5736b; }
