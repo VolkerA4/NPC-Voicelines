@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: npc-voicelines
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # set in the Render dashboard, never committed

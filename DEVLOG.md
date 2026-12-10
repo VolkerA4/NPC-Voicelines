@@ -2,6 +2,14 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-10 (deploy prep)
+
+- **Hosting decision:** Render free web service (runs `server.js` unchanged). Cloudflare Pages + Function is the fallback if cold starts (~30-60s after 15 min idle) are a problem; it would need the proxy rewritten and the in-memory rate limit replaced.
+- Server now binds `0.0.0.0` (required by Render). Added `render.yaml`; `GEMINI_API_KEY` is set in the Render dashboard, not committed.
+- Render's filesystem is ephemeral, so `logs/app.log` resets on restart; use Render's console logs (same JSON lines).
+- Remote added: https://github.com/VolkerA4/NPC-Voicelines
+- Still open: consider a tighter rate limit or daily cap, since all visitors share one free Gemini quota.
+
 ## 2026-12-10
 
 ### Decisions

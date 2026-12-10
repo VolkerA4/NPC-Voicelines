@@ -135,4 +135,4 @@ http.createServer(async (req, res) => {
     log("error", "request_failed", { method: req.method, url: req.url, status: e.status || 500, message: e.message });
     send(res, e.status || 500, { error: e.message });
   }
-}).listen(PORT, () => log("info", "server_start", { port: PORT, model: MODEL }));
+}).listen(PORT, "0.0.0.0", () => log("info", "server_start", { port: PORT, model: MODEL }));
