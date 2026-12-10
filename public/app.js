@@ -85,7 +85,10 @@ async function loadTTS() {
   ttsLoading ??= (async () => {
     setStatus("Loading voice model (first time only, ~90MB)...");
     const { KokoroTTS } = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
-    const device = navigator.gpu ? "webgpu" : "wasm";
+    // WebGPU output is buzzy/garbled on some laptop GPUs, so WASM (q8) is the default.
+    // Opt in with ?webgpu=1 for speed on machines where it sounds fine.
+    const wantGpu = new URLSearchParams(location.search).has("webgpu");
+    const device = wantGpu && navigator.gpu ? "webgpu" : "wasm";
     tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
       dtype: device === "webgpu" ? "fp32" : "q8", device,
     });

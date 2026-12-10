@@ -2,6 +2,11 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-10 (audio fix)
+
+- Reported: Kokoro voices sound like buzzing on the user's laptop. Likely cause: the WebGPU (fp32) path producing corrupted audio on some laptop GPUs. Default is now WASM (q8) everywhere; WebGPU is opt-in via `?webgpu=1`.
+- Unverified: the attached sample `goose_Idle_5.wav` wasn't found at the given path and audio can't be auditioned from here, so the cause is a hypothesis. If WASM still buzzes, next suspects: `dtype` (try `fp32` on WASM), browser/driver audio issues, or the Kokoro/onnxruntime-web version.
+
 ## 2026-12-10 (model fix)
 
 - First live call failed with Gemini 404: `gemini-2.5-flash` is no longer available to new users. Default model changed to `gemini-3.5-flash-lite` (Google's suggested replacement). `GEMINI_MODEL` still overrides it, so a future retirement can be fixed from the Render dashboard without a redeploy of code.
