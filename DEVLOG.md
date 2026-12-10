@@ -2,6 +2,11 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-10 (model fix)
+
+- First live call failed with Gemini 404: `gemini-2.5-flash` is no longer available to new users. Default model changed to `gemini-3.5-flash-lite` (Google's suggested replacement). `GEMINI_MODEL` still overrides it, so a future retirement can be fixed from the Render dashboard without a redeploy of code.
+- Google also suggests its newer Interactions API; we still use `generateContent`. Revisit if that endpoint is deprecated.
+
 ## 2026-12-10 (deploy prep)
 
 - **Hosting decision:** Render free web service (runs `server.js` unchanged). Cloudflare Pages + Function is the fallback if cold starts (~30-60s after 15 min idle) are a problem; it would need the proxy rewritten and the in-memory rate limit replaced.

@@ -26,7 +26,7 @@ npm start
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | _(required)_ | Your Gemini key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Change if your key doesn't support this model |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Change if your key doesn't support this model |
 | `PORT` | `3000` | Server port |
 
 ## Usage
