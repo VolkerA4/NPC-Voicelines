@@ -95,6 +95,8 @@ function submitCustom() {
     setStatus("Enter a new situation name.", true);
   }
 }
+// Voice options must exist before restoreState() so the saved voice can be re-selected.
+$("voice").innerHTML = Object.entries(VOICES).map(([id, label]) => `<option value="${id}">${label}</option>`).join("");
 restoreState();
 $("form").addEventListener("input", saveState);
 $("form").addEventListener("change", saveState);
@@ -108,14 +110,52 @@ $("addSit").onclick = submitCustom;
 $("custom").addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); submitCustom(); }
 });
-$("voice").innerHTML = Object.entries(VOICES).map(([id, label]) => `<option value="${id}">${label}</option>`).join("");
-
 const setStatus = (msg, isError = false) => {
   $("status").textContent = msg;
   $("status").className = isError ? "error" : "";
 };
 
 // ---------- generation ----------
+async function requestLines({ situations, count, avoid }) {
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: $("name").value, bio: $("bio").value, tone: $("tone").value,
+      count, situations, avoid,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data.lines;
+}
+
+// Replace one line with a fresh take, steering the model away from the situation's existing lines.
+async function reroll(i, btn, ta) {
+  const { situation } = lines[i];
+  btn.disabled = true;
+  setStatus("Rerolling...");
+  try {
+    const avoid = lines.filter((l) => l.situation === situation).map((l) => l.text);
+    const fresh = await requestLines({ situations: [situation], count: 1, avoid });
+    const next = fresh.find((l) => l.text && l.text.trim());
+    if (!next) throw new Error("No line came back - try again.");
+    lines[i] = { situation, text: next.text };
+    ta.value = next.text;
+    autosize(ta);
+    saveState();
+    setStatus("");
+  } catch (err) {
+    setStatus(err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function autosize(ta) {
+  ta.style.height = "auto";
+  ta.style.height = ta.scrollHeight + "px";
+}
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const situations = [...document.querySelectorAll("#situations input:checked")].map((i) => i.value);
@@ -124,17 +164,7 @@ $("form").addEventListener("submit", async (e) => {
   $("go").disabled = true;
   setStatus("Writing lines...");
   try {
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: $("name").value, bio: $("bio").value, tone: $("tone").value,
-        count: $("count").value, situations,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Request failed");
-    lines = data.lines;
+    lines = await requestLines({ situations, count: $("count").value });
     render();
     saveState();
     setStatus(`${lines.length} lines generated.`);
@@ -160,15 +190,23 @@ function render() {
     for (const [l, i] of items) {
       const row = document.createElement("div");
       row.className = "line";
-      row.innerHTML = `<p></p><button type="button" data-play>Play</button><button type="button" data-dl>WAV</button>`;
-      row.querySelector("p").textContent = l.text;
+      row.innerHTML = `<textarea rows="1" maxlength="500" aria-label="Voiceline text"></textarea><button type="button" data-play>Play</button><button type="button" data-dl>WAV</button><button type="button" data-reroll title="Generate a new version of this line">Reroll</button>`;
+      const ta = row.querySelector("textarea");
+      ta.value = l.text;
+      ta.addEventListener("input", () => {
+        lines[i].text = ta.value; // edits are used as-is for Play/WAV/export
+        autosize(ta);
+        saveState();
+      });
       row.querySelector("[data-play]").onclick = (ev) => play(i, ev.target);
       row.querySelector("[data-dl]").onclick = (ev) => download(i, ev.target);
+      row.querySelector("[data-reroll]").onclick = (ev) => reroll(i, ev.target, ta);
       g.append(row);
     }
     $("lines").append(g);
   }
   $("results").hidden = false;
+  document.querySelectorAll("#lines textarea").forEach(autosize); // after unhide so scrollHeight is real
 }
 
 // ---------- TTS: Kokoro in-browser, Web Speech fallback ----------

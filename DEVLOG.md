@@ -2,6 +2,15 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-11 (edit and reroll lines)
+
+- Each generated line is now an editable textarea (auto-sizing, 500 char max). Edits update `lines[i].text` immediately, are saved to `localStorage`, and are what Play, WAV, Copy all and Export JSON use. Audio cache is keyed by text, so edited lines re-synthesize automatically.
+- Per-line **Reroll** button: calls `/api/generate` for that line's situation with `count: 1` and an `avoid` list (the situation's current lines). Replaces only that line in place, so other edits and focus are untouched. Uses the current form values (name, bio, tone), so edits to the bio apply to rerolls.
+- Server: new optional `avoid` field (max 10 entries, 300 chars each, trimmed) added to the prompt as "do not repeat or closely paraphrase". Logged as a count only, never the text. Rerolls count against the same 10/min rate limit.
+- Refactor: generation moved into `requestLines()` in `public/app.js`, shared by the form and reroll.
+- Bug fix found along the way: the voice `<select>` was populated after `restoreState()` ran, so the saved voice never restored. Options are now built first.
+- Untested: not run in a browser (Node still not installed).
+
 ## 2026-12-11 (persist state across refresh)
 
 - The form (name, bio, tone, lines per situation, voice, speed, checked situations) and the generated lines are saved to `localStorage` under `npc-state` on every input/change and after each generation, then restored on load. Added a "Clear saved" button that wipes it (custom situations are kept, as they have their own key).

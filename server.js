@@ -38,13 +38,16 @@ function limited(ip) {
   return recent.length > 10;
 }
 
-function buildPrompt({ name, bio, tone, situations, count }) {
+function buildPrompt({ name, bio, tone, situations, count, avoid = [] }) {
+  const avoidNote = avoid.length
+    ? `\nThese lines already exist; do not repeat or closely paraphrase them:\n${avoid.map((a) => `- ${a}`).join("\n")}\n`
+    : "";
   return `You write in-game dialogue for a video game NPC.
 
 NPC name: ${name}
 Bio: ${bio}
 Tone/style: ${tone || "true to the bio"}
-
+${avoidNote}
 Write ${count} short voicelines (1-2 sentences each, speakable aloud, no stage directions, no emojis)
 for each of these situations: ${situations.join(", ")}.
 Stay strictly in character and keep every line distinct.`;
@@ -118,9 +121,10 @@ http.createServer(async (req, res) => {
       )].slice(0, 12); // keep in sync with MAX_SITUATIONS in public/app.js
       if (!situations.length) return send(res, 400, { error: "Pick at least one situation." });
       const count = Math.min(Math.max(parseInt(b.count) || 2, 1), 5);
+      const avoid = (Array.isArray(b.avoid) ? b.avoid : []).map((a) => String(a).replace(/\s+/g, " ").trim().slice(0, 300)).filter(Boolean).slice(0, 10);
       const started = Date.now();
-      const lines = await generate({ name, bio, tone: String(b.tone || "").slice(0, 200), situations, count });
-      log("info", "generate_ok", { npc: name, situations, count, lines: lines.length, ms: Date.now() - started });
+      const lines = await generate({ name, bio, tone: String(b.tone || "").slice(0, 200), situations, count, avoid });
+      log("info", "generate_ok", { npc: name, situations, count, avoid: avoid.length, lines: lines.length, ms: Date.now() - started });
       return send(res, 200, { lines });
     }
 
