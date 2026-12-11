@@ -16,6 +16,10 @@ legend { color:var(--muted); font-size:14px; padding:0 6px; }
 #situations { display:flex; flex-wrap:wrap; gap:6px 16px; }
 #situations label { display:flex; align-items:center; gap:6px; margin:0; color:var(--fg); }
 #situations input { width:auto; margin:0; }
+.add { display:flex; gap:8px; margin:10px 0 12px; }
+.add input { margin:0; }
+.add button { white-space:nowrap; }
+.custom button { background:none; border:0; color:var(--muted); padding:0 2px; cursor:pointer; font-weight:400; }
 .row { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
 button { background:var(--accent); color:#14121a; border:0; border-radius:6px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
 button:disabled { opacity:.5; cursor:wait; }

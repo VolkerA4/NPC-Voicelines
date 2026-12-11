@@ -113,7 +113,9 @@ http.createServer(async (req, res) => {
       const name = String(b.name || "").trim().slice(0, 80);
       const bio = String(b.bio || "").trim().slice(0, 4000);
       if (!name || bio.length < 10) return send(res, 400, { error: "Provide a name and a bio (10+ characters)." });
-      const situations = (Array.isArray(b.situations) ? b.situations : []).map((s) => String(s).slice(0, 40)).slice(0, 8);
+      const situations = [...new Set(
+        (Array.isArray(b.situations) ? b.situations : []).map((s) => String(s).replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean)
+      )].slice(0, 12); // keep in sync with MAX_SITUATIONS in public/app.js
       if (!situations.length) return send(res, 400, { error: "Pick at least one situation." });
       const count = Math.min(Math.max(parseInt(b.count) || 2, 1), 5);
       const started = Date.now();

@@ -16,9 +16,59 @@ const audioCache = new Map(); // `${voice}|${speed}|${text}` -> blob URL
 let current = null;
 
 // ---------- setup ----------
-$("situations").innerHTML = SITUATIONS.map(
-  (s) => `<label><input type="checkbox" value="${s}" ${DEFAULT_ON.has(s) ? "checked" : ""}> ${s}</label>`
-).join("");
+const MAX_SITUATIONS = 12; // keep in sync with server.js
+const CUSTOM_KEY = "npc-custom-situations";
+
+function addSituation(name, { checked, custom }) {
+  name = name.replace(/\s+/g, " ").trim().slice(0, 40);
+  if (!name) return false;
+  const exists = [...document.querySelectorAll("#situations input")].some((i) => i.value.toLowerCase() === name.toLowerCase());
+  if (exists) return false;
+  const label = document.createElement("label");
+  if (custom) label.className = "custom";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.value = name; // set via DOM, never innerHTML: user text
+  box.checked = checked;
+  label.append(box, " ", name);
+  if (custom) {
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "×";
+    x.title = "Remove";
+    x.onclick = () => { label.remove(); saveCustom(); };
+    label.append(x);
+  }
+  $("situations").append(label);
+  return true;
+}
+
+function saveCustom() {
+  try {
+    const names = [...document.querySelectorAll("#situations .custom input")].map((i) => i.value);
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(names));
+  } catch {}
+}
+
+SITUATIONS.forEach((s) => addSituation(s, { checked: DEFAULT_ON.has(s) }));
+try {
+  JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]").forEach((s) => addSituation(String(s), { checked: false, custom: true }));
+} catch {}
+
+function submitCustom() {
+  if (document.querySelectorAll("#situations input").length >= MAX_SITUATIONS * 2) return setStatus("Too many situations - remove some first.", true);
+  if (addSituation($("custom").value, { checked: true, custom: true })) {
+    $("custom").value = "";
+    saveCustom();
+    setStatus("");
+  } else {
+    setStatus("Enter a new situation name.", true);
+  }
+}
+$("addSit").onclick = submitCustom;
+$("custom").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); submitCustom(); }
+});
 $("voice").innerHTML = Object.entries(VOICES).map(([id, label]) => `<option value="${id}">${label}</option>`).join("");
 
 const setStatus = (msg, isError = false) => {
@@ -30,6 +80,8 @@ const setStatus = (msg, isError = false) => {
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const situations = [...document.querySelectorAll("#situations input:checked")].map((i) => i.value);
+  if (!situations.length) return setStatus("Pick at least one situation.", true);
+  if (situations.length > MAX_SITUATIONS) return setStatus(`Pick at most ${MAX_SITUATIONS} situations.`, true);
   $("go").disabled = true;
   setStatus("Writing lines...");
   try {

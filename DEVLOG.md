@@ -2,6 +2,13 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-11 (custom situations)
+
+- Users can add their own situations (text box + Add/Enter). Custom ones are checked on add, removable with ×, persisted in `localStorage`, de-duplicated case-insensitively. Names are built via DOM (not innerHTML) since they're user text.
+- Limits: 40 chars per name, max 12 selected. Server cap raised from 8 to 12, and it now trims, de-dupes and drops empty names. The limit lives in both `public/app.js` and `server.js`; keep them in sync.
+- Known gap: custom situation names go straight into the Gemini prompt, so a user could try prompt injection via them. Impact is limited to that user's own output, but worth remembering if the output is ever stored or shared.
+- Untested: not run in a browser (Node still not installed).
+
 ## 2026-12-10 (audio fix)
 
 - Reported: Kokoro voices sound like buzzing on the user's laptop. Likely cause: the WebGPU (fp32) path producing corrupted audio on some laptop GPUs. Default is now WASM (q8) everywhere; WebGPU is opt-in via `?webgpu=1`.
