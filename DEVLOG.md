@@ -2,6 +2,14 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-11 (persist state across refresh)
+
+- The form (name, bio, tone, lines per situation, voice, speed, checked situations) and the generated lines are saved to `localStorage` under `npc-state` on every input/change and after each generation, then restored on load. Added a "Clear saved" button that wipes it (custom situations are kept, as they have their own key).
+- Stored data is validated on restore (lines must have string `text` and `situation`); all storage access is in try/catch so private mode or blocked storage just means no persistence.
+- Generated audio is not persisted: it's re-synthesized (and cached in memory) on Play, since Blob URLs don't survive a refresh.
+- Per-browser only: nothing is stored server-side, and bios still aren't logged.
+- Untested: not run in a browser (Node still not installed).
+
 ## 2026-12-11 (custom situations)
 
 - Users can add their own situations (text box + Add/Enter). Custom ones are checked on add, removable with ×, persisted in `localStorage`, de-duplicated case-insensitively. Names are built via DOM (not innerHTML) since they're user text.

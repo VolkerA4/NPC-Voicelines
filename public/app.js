@@ -48,6 +48,36 @@ function saveCustom() {
     const names = [...document.querySelectorAll("#situations .custom input")].map((i) => i.value);
     localStorage.setItem(CUSTOM_KEY, JSON.stringify(names));
   } catch {}
+  saveState();
+}
+
+// ---------- persistence: character info + generated lines survive a refresh ----------
+const STATE_KEY = "npc-state";
+const FIELDS = ["name", "bio", "tone", "count", "voice", "speed"];
+
+function saveState() {
+  try {
+    const state = { lines };
+    for (const f of FIELDS) state[f] = $(f).value;
+    state.checked = [...document.querySelectorAll("#situations input:checked")].map((i) => i.value);
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+function restoreState() {
+  try {
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+    if (!state) return;
+    for (const f of FIELDS) if (typeof state[f] === "string") $(f).value = state[f];
+    if (Array.isArray(state.checked)) {
+      const on = new Set(state.checked);
+      document.querySelectorAll("#situations input").forEach((i) => { i.checked = on.has(i.value); });
+    }
+    if (Array.isArray(state.lines) && state.lines.every((l) => typeof l?.text === "string" && typeof l?.situation === "string")) {
+      lines = state.lines;
+      if (lines.length) render();
+    }
+  } catch {}
 }
 
 SITUATIONS.forEach((s) => addSituation(s, { checked: DEFAULT_ON.has(s) }));
@@ -65,6 +95,15 @@ function submitCustom() {
     setStatus("Enter a new situation name.", true);
   }
 }
+restoreState();
+$("form").addEventListener("input", saveState);
+$("form").addEventListener("change", saveState);
+$("clear").onclick = () => {
+  if (!confirm("Clear the saved character and generated lines?")) return;
+  try { localStorage.removeItem(STATE_KEY); } catch {}
+  location.reload();
+};
+
 $("addSit").onclick = submitCustom;
 $("custom").addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); submitCustom(); }
@@ -97,6 +136,7 @@ $("form").addEventListener("submit", async (e) => {
     if (!res.ok) throw new Error(data.error || "Request failed");
     lines = data.lines;
     render();
+    saveState();
     setStatus(`${lines.length} lines generated.`);
   } catch (err) {
     setStatus(err.message, true);
