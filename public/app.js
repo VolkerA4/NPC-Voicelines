@@ -190,7 +190,7 @@ function render() {
     for (const [l, i] of items) {
       const row = document.createElement("div");
       row.className = "line";
-      row.innerHTML = `<textarea rows="1" maxlength="500" aria-label="Voiceline text"></textarea><button type="button" data-play>Play</button><button type="button" data-dl>WAV</button><button type="button" data-reroll title="Generate a new version of this line">Reroll</button>`;
+      row.innerHTML = `<textarea rows="1" maxlength="500" aria-label="Voiceline text"></textarea><button type="button" data-play>Play</button><button type="button" data-dl>WAV</button><button type="button" data-reroll class="icon" title="Reroll: generate a new version of this line" aria-label="Reroll this line"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>`;
       const ta = row.querySelector("textarea");
       ta.value = l.text;
       ta.addEventListener("input", () => {

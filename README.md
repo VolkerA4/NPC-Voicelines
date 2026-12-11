@@ -34,7 +34,7 @@ npm start
 1. Enter a name, bio, and optional tone.
 2. Choose situations (greeting, idle, combat taunt, ...) and lines per situation. Add your own with the text box under the list (up to 12 selected); custom ones are remembered in your browser and can be removed with ×.
 3. Click **Generate voicelines**.
-4. Pick a voice and speed, then **Play** a line or download it as **WAV**. Click into any line to edit it by hand, or press **Reroll** to replace just that line with a new version.
+4. Pick a voice and speed, then **Play** a line or download it as **WAV**. Click into any line to edit it by hand, or press the refresh icon (reroll) to replace just that line with a new version.
 5. Your character info and generated lines are saved in your browser, so a refresh won't lose them. **Clear saved** wipes them.
 6. **Copy all** or **Export JSON** to bring the lines into your game.
 

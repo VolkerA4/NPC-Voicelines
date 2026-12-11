@@ -2,6 +2,11 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-11 (reroll icon)
+
+- Reroll button text replaced with an inline SVG refresh icon (no icon library). Keeps `title` and `aria-label` for hover text and screen readers. The icon spins while a reroll is in flight (disabled state), unless `prefers-reduced-motion` is set.
+- Untested visually: not run in a browser (Node still not installed).
+
 ## 2026-12-11 (edit and reroll lines)
 
 - Each generated line is now an editable textarea (auto-sizing, 500 char max). Edits update `lines[i].text` immediately, are saved to `localStorage`, and are what Play, WAV, Copy all and Export JSON use. Audio cache is keyed by text, so edited lines re-synthesize automatically.
