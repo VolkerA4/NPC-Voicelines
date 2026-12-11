@@ -31,7 +31,7 @@ npm start
 
 ## Usage
 
-1. Enter a name, bio, and optional tone.
+1. Enter a name, bio, and optional tone. Optionally set a genre/setting (pick a suggestion like Cyberpunk or Post-apocalypse, or type your own) so the slang and references fit the world.
 2. Choose situations (greeting, idle, combat taunt, ...) and lines per situation. Add your own with the text box under the list (up to 12 selected); custom ones are remembered in your browser and can be removed with ×.
 3. Click **Generate voicelines**.
 4. Pick a voice and speed, then **Play** a line or download it as **WAV**. Click into any line to edit it by hand, or press the refresh icon (reroll) to replace just that line with a new version.

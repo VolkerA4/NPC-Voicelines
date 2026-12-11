@@ -2,6 +2,13 @@
 
 Running record of what was done and why, newest first. Add an entry for every meaningful change.
 
+## 2026-12-11 (genre field)
+
+- Added an optional "Genre / setting" input with a `<datalist>` of suggestions (fantasy, cyberpunk, post-apocalypse, retro-future, space opera, steampunk, western, noir, cosmic horror, etc.). It's free text, so users can type anything; the list is only suggestions.
+- Sent as `genre` on generate and reroll; the server trims it to 60 chars and adds a "Genre/setting" line to the prompt. Genre is logged (it's not sensitive); bios still aren't.
+- Saved with the rest of the form state across refreshes.
+- Untested in a browser (Node still not installed). Datalist dropdown look varies by browser.
+
 ## 2026-12-11 (reroll icon)
 
 - Reroll button text replaced with an inline SVG refresh icon (no icon library). Keeps `title` and `aria-label` for hover text and screen readers. The icon spins while a reroll is in flight (disabled state), unless `prefers-reduced-motion` is set.

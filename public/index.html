@@ -13,6 +13,26 @@
 
     <form id="form">
       <label>Name <input id="name" required maxlength="80" placeholder="Brannoch the Ferryman"></label>
+      <label>Genre / setting (optional)
+        <input id="genre" list="genres" maxlength="60" placeholder="Pick a suggestion or type your own" autocomplete="off">
+        <datalist id="genres">
+          <option value="High fantasy"></option>
+          <option value="Dark fantasy"></option>
+          <option value="Cyberpunk"></option>
+          <option value="Post-apocalypse"></option>
+          <option value="Retro-future"></option>
+          <option value="Space opera"></option>
+          <option value="Steampunk"></option>
+          <option value="Western"></option>
+          <option value="Noir detective"></option>
+          <option value="Cosmic horror"></option>
+          <option value="Pirate / high seas"></option>
+          <option value="Medieval historical"></option>
+          <option value="Modern urban"></option>
+          <option value="Superhero"></option>
+          <option value="Cozy / slice of life"></option>
+        </datalist>
+      </label>
       <label>Bio
         <textarea id="bio" required minlength="10" maxlength="4000" rows="6"
           placeholder="A gruff, one-eyed ferryman who has ferried the dead across the Ashen River for forty years. Superstitious, darkly funny, secretly fond of travelers."></textarea>

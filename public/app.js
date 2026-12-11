@@ -53,7 +53,7 @@ function saveCustom() {
 
 // ---------- persistence: character info + generated lines survive a refresh ----------
 const STATE_KEY = "npc-state";
-const FIELDS = ["name", "bio", "tone", "count", "voice", "speed"];
+const FIELDS = ["name", "genre", "bio", "tone", "count", "voice", "speed"];
 
 function saveState() {
   try {
@@ -121,7 +121,7 @@ async function requestLines({ situations, count, avoid }) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: $("name").value, bio: $("bio").value, tone: $("tone").value,
+      name: $("name").value, genre: $("genre").value, bio: $("bio").value, tone: $("tone").value,
       count, situations, avoid,
     }),
   });

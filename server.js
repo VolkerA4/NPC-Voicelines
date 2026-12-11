@@ -38,14 +38,14 @@ function limited(ip) {
   return recent.length > 10;
 }
 
-function buildPrompt({ name, bio, tone, situations, count, avoid = [] }) {
+function buildPrompt({ name, genre, bio, tone, situations, count, avoid = [] }) {
   const avoidNote = avoid.length
     ? `\nThese lines already exist; do not repeat or closely paraphrase them:\n${avoid.map((a) => `- ${a}`).join("\n")}\n`
     : "";
   return `You write in-game dialogue for a video game NPC.
 
 NPC name: ${name}
-Bio: ${bio}
+${genre ? `Genre/setting: ${genre} (vocabulary, slang, and references should fit this world)\n` : ""}Bio: ${bio}
 Tone/style: ${tone || "true to the bio"}
 ${avoidNote}
 Write ${count} short voicelines (1-2 sentences each, speakable aloud, no stage directions, no emojis)
@@ -123,8 +123,9 @@ http.createServer(async (req, res) => {
       const count = Math.min(Math.max(parseInt(b.count) || 2, 1), 5);
       const avoid = (Array.isArray(b.avoid) ? b.avoid : []).map((a) => String(a).replace(/\s+/g, " ").trim().slice(0, 300)).filter(Boolean).slice(0, 10);
       const started = Date.now();
-      const lines = await generate({ name, bio, tone: String(b.tone || "").slice(0, 200), situations, count, avoid });
-      log("info", "generate_ok", { npc: name, situations, count, avoid: avoid.length, lines: lines.length, ms: Date.now() - started });
+      const genre = String(b.genre || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      const lines = await generate({ name, genre, bio, tone: String(b.tone || "").slice(0, 200), situations, count, avoid });
+      log("info", "generate_ok", { npc: name, genre, situations, count, avoid: avoid.length, lines: lines.length, ms: Date.now() - started });
       return send(res, 200, { lines });
     }
 
